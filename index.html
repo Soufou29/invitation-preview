@@ -1,10 +1,21 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <link rel="preload" as="font" type="font/woff2" href="./assets/cormorant-garamond-latin-400-normal-B-1hWBU7.woff2" crossorigin="">
+    <link rel="preload" as="font" type="font/woff2" href="./assets/cormorant-garamond-latin-500-italic-Y14P-dkT.woff2" crossorigin="">
+    <link rel="preload" as="font" type="font/woff2" href="./assets/cormorant-garamond-latin-500-normal-BsRWmXhO.woff2" crossorigin="">
+    <link rel="preload" as="font" type="font/woff2" href="./assets/cormorant-garamond-latin-600-normal-Co1r35X9.woff2" crossorigin="">
+    <link rel="preload" as="font" type="font/woff2" href="./assets/jost-latin-300-normal-DkBQXsFU.woff2" crossorigin="">
+    <link rel="preload" as="font" type="font/woff2" href="./assets/jost-latin-400-normal-q-RKOgPK.woff2" crossorigin="">
+    <link rel="preload" as="font" type="font/woff2" href="./assets/jost-latin-500-normal-41lBe9I9.woff2" crossorigin="">
+    <link rel="preload" as="font" type="font/woff2" href="./assets/pinyon-script-latin-400-normal-HCoaxbyT.woff2" crossorigin="">
+
     <meta charset="UTF-8" />
+    <!-- Jasmine icons in the default palette (sage, also the admin's). A guest's page swaps in their palette (src/lib/favicon.ts). -->
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#070912" />
+    <meta name="theme-color" content="#f4efe4" />
     <title>Something for you</title>
     <!-- Link preview, the same for every guest: no name, no letter, nothing that gives the surprise away. -->
     <meta name="description" content="A little something is waiting for you. Tap to open it." />
@@ -16,10 +27,64 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="robots" content="noindex" />
-    <script type="module" crossorigin src="./assets/index-VcalkRsV.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CrslNsPE.css">
+    <!--
+      Splash: plain HTML and CSS, so it is up before any script or font arrives. It stays until the
+      fonts and the cover photo are loaded (src/lib/preload.ts), then fades into the cover.
+      No text on purpose: the web fonts aren't there yet. Gold and paper are shared by every palette.
+    -->
+    <style>#splash{z-index:1000;background:radial-gradient(120% 80% at 50% 45%,#fbf8f1 0%,#f4efe4 55%,#ece3d2 100%);place-items:center;transition:opacity .9s cubic-bezier(.65,0,.35,1),visibility 0s linear .9s;display:grid;position:fixed;inset:0}#splash[data-state=out]{opacity:0;visibility:hidden;pointer-events:none}.splash-mark{flex-direction:column;align-items:center;gap:26px;transition:transform .9s cubic-bezier(.22,1,.36,1),filter .9s;animation:.8s cubic-bezier(.22,1,.36,1) .35s both splash-in;display:flex}#splash[data-state=out] .splash-mark{filter:blur(4px);transform:scale(1.08)}.splash-mark svg{width:132px;height:132px;overflow:visible}.splash-ring{fill:none;stroke:#b08d4f;stroke-width:1.1px;stroke-linecap:round;stroke-dasharray:340;stroke-dashoffset:340px;transform-origin:70px 70px;animation:3.2s cubic-bezier(.65,0,.35,1) infinite splash-draw,9s linear infinite splash-spin}.splash-ring--faint{stroke:#d8c08d;stroke-dasharray:none;stroke-dashoffset:0;opacity:.45;animation:none}.splash-dots{transform-origin:70px 70px;fill:#c9a86a;animation:24s linear infinite reverse splash-spin}.splash-flower{transform-origin:70px 70px;animation:3.2s ease-in-out infinite splash-breathe}.splash-petal{fill:#fffaf2;stroke:#b08d4f;stroke-width:.9px;transform-box:view-box;transform-origin:70px 70px;animation:.9s cubic-bezier(.22,1,.36,1) both splash-bloom}.splash-petal--inner{fill:#f0dfc4}.splash-heart{--r:0deg;fill:#c9a86a;transform-box:fill-box;transform-origin:50%;animation:.9s cubic-bezier(.22,1,.36,1) 1.1s both splash-bloom}.splash-twinkle{gap:14px;display:flex}.splash-twinkle i{background:#b08d4f;width:6px;height:6px;animation:1.6s ease-in-out infinite splash-twinkle;transform:rotate(45deg)}.splash-twinkle i:nth-child(2){animation-delay:.2s}.splash-twinkle i:nth-child(3){animation-delay:.4s}@keyframes splash-in{0%{opacity:0;transform:translateY(8px)scale(.96)}}@keyframes splash-draw{0%{stroke-dashoffset:340px}55%{stroke-dashoffset:0}to{stroke-dashoffset:-340px}}@keyframes splash-spin{to{transform:rotate(360deg)}}@keyframes splash-breathe{50%{transform:scale(1.06)rotate(8deg)}}@keyframes splash-bloom{0%{opacity:0;transform:rotate(var(--r)) scale(.2)}to{opacity:1;transform:rotate(var(--r)) scale(1)}}@keyframes splash-twinkle{0%,to{opacity:.25;transform:rotate(45deg)scale(.7)}40%{opacity:1;transform:rotate(45deg)scale(1)}}@media (prefers-reduced-motion:reduce){.splash-ring,.splash-dots,.splash-flower{animation:none}.splash-ring{stroke-dasharray:none;stroke-dashoffset:0}.splash-petal,.splash-heart{animation-duration:10ms}.splash-twinkle i{animation-duration:3s}#splash[data-state=out] .splash-mark{filter:none;transform:none}}</style>
+    <script type="module" crossorigin src="./assets/index-cGuJqh_x.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DIwAAX3p.css">
   </head>
   <body>
+    <div id="splash" role="status" aria-busy="true" aria-label="Loading your invitation">
+      <div class="splash-mark" aria-hidden="true">
+        <svg viewBox="0 0 140 140">
+          <circle class="splash-ring splash-ring--faint" cx="70" cy="70" r="54" />
+          <circle class="splash-ring" cx="70" cy="70" r="54" />
+          <g class="splash-dots">
+            <circle cx="134.0" cy="70.0" r="0.8" />
+            <circle cx="131.8" cy="86.6" r="1.4" />
+            <circle cx="125.4" cy="102.0" r="0.8" />
+            <circle cx="115.3" cy="115.3" r="1.4" />
+            <circle cx="102.0" cy="125.4" r="0.8" />
+            <circle cx="86.6" cy="131.8" r="1.4" />
+            <circle cx="70.0" cy="134.0" r="0.8" />
+            <circle cx="53.4" cy="131.8" r="1.4" />
+            <circle cx="38.0" cy="125.4" r="0.8" />
+            <circle cx="24.7" cy="115.3" r="1.4" />
+            <circle cx="14.6" cy="102.0" r="0.8" />
+            <circle cx="8.2" cy="86.6" r="1.4" />
+            <circle cx="6.0" cy="70.0" r="0.8" />
+            <circle cx="8.2" cy="53.4" r="1.4" />
+            <circle cx="14.6" cy="38.0" r="0.8" />
+            <circle cx="24.7" cy="24.7" r="1.4" />
+            <circle cx="38.0" cy="14.6" r="0.8" />
+            <circle cx="53.4" cy="8.2" r="1.4" />
+            <circle cx="70.0" cy="6.0" r="0.8" />
+            <circle cx="86.6" cy="8.2" r="1.4" />
+            <circle cx="102.0" cy="14.6" r="0.8" />
+            <circle cx="115.3" cy="24.7" r="1.4" />
+            <circle cx="125.4" cy="38.0" r="0.8" />
+            <circle cx="131.8" cy="53.4" r="1.4" />
+          </g>
+          <g class="splash-flower">
+            <path class="splash-petal" style="--r: 0deg; animation-delay: 0.45s" d="M70 70 C61 60 62 44 70 36 C78 44 79 60 70 70 Z" />
+            <path class="splash-petal" style="--r: 72deg; animation-delay: 0.54s" d="M70 70 C61 60 62 44 70 36 C78 44 79 60 70 70 Z" />
+            <path class="splash-petal" style="--r: 144deg; animation-delay: 0.63s" d="M70 70 C61 60 62 44 70 36 C78 44 79 60 70 70 Z" />
+            <path class="splash-petal" style="--r: 216deg; animation-delay: 0.72s" d="M70 70 C61 60 62 44 70 36 C78 44 79 60 70 70 Z" />
+            <path class="splash-petal" style="--r: 288deg; animation-delay: 0.81s" d="M70 70 C61 60 62 44 70 36 C78 44 79 60 70 70 Z" />
+            <path class="splash-petal splash-petal--inner" style="--r: 36deg; animation-delay: 0.80s" d="M70 70 C65 64 65 54 70 48 C75 54 75 64 70 70 Z" />
+            <path class="splash-petal splash-petal--inner" style="--r: 108deg; animation-delay: 0.86s" d="M70 70 C65 64 65 54 70 48 C75 54 75 64 70 70 Z" />
+            <path class="splash-petal splash-petal--inner" style="--r: 180deg; animation-delay: 0.92s" d="M70 70 C65 64 65 54 70 48 C75 54 75 64 70 70 Z" />
+            <path class="splash-petal splash-petal--inner" style="--r: 252deg; animation-delay: 0.98s" d="M70 70 C65 64 65 54 70 48 C75 54 75 64 70 70 Z" />
+            <path class="splash-petal splash-petal--inner" style="--r: 324deg; animation-delay: 1.04s" d="M70 70 C65 64 65 54 70 48 C75 54 75 64 70 70 Z" />
+            <circle class="splash-heart" cx="70" cy="70" r="4.2" />
+          </g>
+        </svg>
+        <div class="splash-twinkle"><i></i><i></i><i></i></div>
+      </div>
+    </div>
     <div id="root"></div>
   </body>
 </html>
