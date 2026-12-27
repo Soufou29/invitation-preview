@@ -1,7 +1,7 @@
 # Wedding invitation · preview
 
 A shareable preview of the animated wedding invitation, in its **"Current"** design: an
-arched window opens on a small landscape of Java and France, then the personal letter (for guests who have one) and the invitation page.
+arched window opens on a small landscape of Indonesia and France, then the personal letter (for guests who have one) and the invitation page.
 
 Everything here is demo content. The couple (Emma & Lucas), the guests, dates, places and bank
 numbers are placeholders, and nothing is sent anywhere: the RSVP form only pretends to save.
